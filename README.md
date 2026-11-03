@@ -152,7 +152,7 @@ environment:
 When running the proxy outside Docker, you can instead point it at the host/IP address where Crawl4AI is available:
 
 ```bash
-CRAWL4AI_URL=http://192.168.1.2:11235/md
+CRAWL4AI_URL=http://0.0.0.0:11235/md
 ```
 
 ### `PROXY_API_KEY`
@@ -187,11 +187,11 @@ The request body is JSON and contains a list of URLs:
 
 ### cURL Example
 
-With the proxy running on `192.168.1.13`:
+With the proxy running on `0.0.0.0`:
 
 ```bash
 curl --request POST \
-  --url http://192.168.1.13:8087/search \
+  --url http://0.0.0.0:8087/search \
   --header 'Content-Type: application/json' \
   --data '{
     "urls": [
