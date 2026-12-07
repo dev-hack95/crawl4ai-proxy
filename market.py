@@ -1,22 +1,3 @@
-"""
-stock-crawler.py
-FastAPI service that fetches (or serves from cache) markdown content for URLs.
-
-Caching policy:
-- Non-volatile URLs: cached in Postgres, valid for CACHE_TTL_DAYS (default 14)
-  after last_accessed. Cache re-hit bumps last_accessed.
-- Volatile URLs (Yahoo / stock-related — Indian & US): NEVER cached, always
-  re-scraped on every request.
-
-Stock classification:
-1. Stock-only sites (India + US) -> always volatile (host match)
-2. General-news sites -> volatile only on market/stock paths
-3. Keyword fallback -> whole URL substring match
-
-Run:
-    uvicorn stock_crawler:app --host 0.0.0.0 --port 8000
-"""
-
 import os
 import sys
 import re
